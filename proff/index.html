@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proffenes utstyr i CS2, Valorant og Fortnite | tekvelger</title>
+<meta name="description" content="Hvilken mus, hvilket tastatur og hvilken skjerm bruker proffene i CS2, Valorant og Fortnite? Se innstillingene deres og hva utstyret koster i norske butikker."><link rel="canonical" href="https://tekvelger.no/proff/"><link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--p1:#1f6f78;--m1:#7cc4c0;--amb:#f2a541;--bg:light-dark(#f4faf9,#0f1d1c);--ink:light-dark(#16302f,#e4f1ef);--mut:light-dark(#5b7372,#9db5b2);--card:light-dark(#fff,#16302f);--line:light-dark(#d9e7e4,#28484a);--chip:light-dark(#d6ece8,#1f3d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.note{background:var(--amb);color:#16302f;font-size:14px;padding:8px 16px;text-align:center;font-weight:600}
+
+.hero{background:linear-gradient(160deg,#16302f,#1f6f78 70%,#2e8a8f);color:#fff;padding:34px 16px 26px}
+.w{max-width:1120px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px}
+.hero p{max-width:64ch;margin:0 0 18px;color:#d6ece8}
+.tabs,.ppl{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:700 16px Manrope,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid var(--m1);background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--amb);border-color:var(--amb);color:#16302f}
+.ppl{margin-top:14px}
+.ppl button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(124,196,192,.5);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-align:left}
+.ppl button b{display:block;font-size:16px}.ppl button span{font-size:13px;color:#d6ece8}
+.ppl button[aria-pressed=true]{background:#fff;color:#16302f}.ppl button[aria-pressed=true] span{color:#5b7372}
+button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+main{padding:24px 16px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:22px;margin:0}h3{font-size:15px;margin:16px 0 4px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut)}
+.who{display:flex;gap:14px;align-items:center}
+.face{width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:50%;border:3px solid var(--p1);color:var(--p1);font-weight:800;font-size:24px;background:var(--chip)}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.set div{background:var(--chip);border-radius:10px;padding:8px 10px}
+.set b{display:block;font-size:19px;overflow-wrap:anywhere}.set span{font-size:13px;color:var(--mut)}
+@media(max-width:520px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.copy{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.row{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.row .k{color:var(--mut);font-size:14px}.row .pr{font-weight:800;text-align:right;white-space:nowrap}
+.row .pr small,.row .tag{display:block;font-weight:600;font-size:13px;color:var(--mut)}
+.row .tag{display:inline-block;margin-top:2px;padding:0 6px;border-radius:6px;background:var(--chip)}
+.tag.n{background:var(--amb);color:#16302f}
+.na{color:var(--mut);font-weight:600;font-size:14px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px}
+.tot b{font-size:26px}
+.sw{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--amb);color:#16302f;cursor:pointer}
+.save{color:var(--p1);font-weight:800}
+.src{margin-top:14px;font-size:13px;color:var(--mut)}
+.bar{margin:10px 0;font-size:15px}.bar i{display:block;height:8px;border-radius:4px;background:var(--p1);margin-top:4px}
+.bar span{color:var(--mut);font-size:13px}
+.buy{display:flex;align-items:center;min-height:44px;margin-top:2px;font-size:14px;font-weight:700;color:var(--p1)}
+.plan li{margin:4px 0}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .k{grid-column:1/-1;margin-bottom:-6px}}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--amb);color:#16302f;font-weight:800;text-decoration:none}
+.big{font-size:clamp(26px,3.5vw,34px);line-height:1.1;margin:0 0 4px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1100px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:820px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cats{grid-template-columns:minmax(0,1fr)}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.cat .lbl{font-size:13px;color:var(--mut);font-weight:700}
+.cat .win{font-size:20px;font-weight:800;line-height:1.2;margin:4px 0}
+.cat .cnt{font-size:34px;font-weight:800;color:var(--p1);line-height:1}.cat .cnt span{font-size:15px;color:var(--mut);font-weight:600}
+.cat ol{margin:10px 0 12px;padding-left:20px;font-size:14px;color:var(--mut)}
+.cat .buyb{margin-top:auto;display:block;padding:10px 12px;border-radius:10px;background:var(--amb);color:#16302f;font-weight:800;text-decoration:none;font-size:15px}
+.cat .buyb small{display:block;font-weight:600;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div{background:#16302f;color:#fff;border-radius:14px;padding:14px 16px}.facts b{display:block;font-size:28px;color:var(--amb)}
+.dk button{color:var(--ink);border-color:var(--line);background:var(--card)}.dk button span{color:var(--mut)}
+.tabs.dk{margin-top:12px}
+.ppl.dk button[aria-pressed=true]{background:#16302f;color:#fff}.ppl.dk button[aria-pressed=true] span{color:#d6ece8}
+.hero{padding:22px 16px 18px}.hero h1{font-size:clamp(28px,4vw,38px);margin-bottom:6px}.hero p{margin-bottom:12px}
+.cat .win{min-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat ol{min-height:calc(3 * 1.6em);line-height:1.6}.cat ol{list-style-position:inside;padding-left:0}.cat ol li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat .buyb{height:84px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.cat .buyb .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat ul.also{list-style:none;padding:0;margin:10px 0 12px;min-height:calc(3 * 1.6em);line-height:1.6;font-size:14px;color:var(--mut)}.cat ul.also li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppl{max-height:220px;overflow-y:auto;padding:2px}
+.cat .win{font-size:18px}
+.find{font:16px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,320px);margin-top:12px}
+.cat .win{min-height:3.6em;-webkit-line-clamp:3}
+.cat ul.also{min-height:calc(4 * 1.35em);line-height:1.35;font-size:13px}.cat ul.also li{white-space:normal;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cat .buyb{height:auto;min-height:96px;margin-top:auto}.cat .buyb .bn{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style><style>.catA{display:flex;gap:6px;overflow-x:auto;margin-left:28px;scrollbar-width:none}.catA::-webkit-scrollbar{display:none}.catA a{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:10px;color:var(--m0);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.14)}.catA a svg{width:22px;height:22px;color:var(--m1)}.catA a.on{background:var(--m0);color:var(--p0);border-color:var(--m0)}.catA a.on svg{color:var(--p1)}.catA a:hover:not(.on){background:rgba(255,255,255,.08)}header .wrap{justify-content:flex-start}.logo svg{flex:none}@media(max-width:600px){.catA{margin-left:12px;gap:4px}.catA a{padding:6px 9px;font-size:13px;gap:5px}.catA a svg{width:20px;height:20px}.catA a:not(.on) span{display:none}}header{background:#16302f;color:#fff;padding:0}header .wrap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;height:60px}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center}.logo span{color:#7cc4c0}
+:root{--m0:#d6ece8;--p0:#16302f}
+.catA{flex:0 1 auto;min-width:0}.proL{margin-left:auto;display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap;text-decoration:none;color:#d6ece8;border:1.5px solid rgba(255,255,255,.14);flex:none}
+.proL svg{width:22px;height:22px;color:#7cc4c0}.proL.on svg{color:#16302f}.proL.on{background:#f2a541;color:#16302f}
+@media(max-width:600px){.proL{padding:6px 9px;margin-left:auto}.proL span{display:none}}
+.logo{flex:none}@media(max-width:600px){header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}.catA{order:3;flex:1 1 100%;margin-left:0}}</style><meta property="og:type" content="website"><meta property="og:site_name" content="Tekvelger"><meta property="og:title" content="Proffenes utstyr i CS2, Valorant og Fortnite | tekvelger"><meta property="og:description" content="Hvilken mus, hvilket tastatur og hvilken skjerm bruker proffene i CS2, Valorant og Fortnite? Se innstillingene deres og hva utstyret koster i norske butikker."><meta property="og:url" content="https://tekvelger.no/proff/"><meta property="og:image" content="https://tekvelger.no/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>window.goatcounter={path:function(p){return location.host+p}};addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');if(a&&a.host!==location.host&&window.goatcounter.count)window.goatcounter.count({path:'ut:'+location.host+'/'+a.host.replace(/^www\./,''),title:location.pathname,event:true})},true)</script><script data-goatcounter="https://differentsitesrock.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header><div class="wrap"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7cc4c0"/><rect x="6" y="8" width="20" height="13" rx="2" fill="none" stroke="#16302f" stroke-width="2.2"/><path d="M13 26h6M16 21v5" stroke="#16302f" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 14.5l3 3 6-6" fill="none" stroke="#f2a541" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <b>tek<span>velger</span></b></a><nav class="catA" aria-label="Kategorier"><a href="/"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="40" height="26" rx="3"/><path d="M18 42h12M24 32v10"/></svg><span>Skjerm</span></a><a href="/mus/"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18c0-8 4-13 10-13s10 5 10 13v14c0 7-4 11-10 11s-10-4-10-11z"/><path d="M24 5v10"/></svg><span>Mus</span></a><a href="/tastatur/"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="42" height="24" rx="3"/><path d="M9 19h2M15 19h2M21 19h2M27 19h2M33 19h2M39 19h1M9 25h2M15 25h2M21 25h2M27 25h2M33 25h2M14 31h20"/></svg><span>Tastatur</span></a><a href="/headset/"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30v-6a16 16 0 0132 0v6"/><rect x="5" y="28" width="8" height="13" rx="3"/><rect x="35" y="28" width="8" height="13" rx="3"/><path d="M39 41c0 3-4 4-10 4"/></svg><span>Headsett</span></a><a href="/stol/"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h16v22H16zM12 26h24M24 26v10M14 44l10-8 10 8"/></svg><span>Stol</span></a></nav><a href="/proff/" class="proL on" aria-current="page"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6h18v10a9 9 0 01-18 0z"/><path d="M15 9H8v3a7 7 0 007 7M33 9h7v3a7 7 0 01-7 7M24 25v8M17 42h14l-2-9H19z"/></svg><span>Proffenes utstyr</span></a></div></header>
+<section class="hero"><div class="w">
+<h1>Proffenes utstyr</h1>
+<p>Hva proffene i CS2, Valorant og Fortnite bruker, og hva det koster i Norge.</p>
+<div class="tabs" id="gt"></div>
+</div></section>
+<main>
+<section class="w" id="bruk"><h2 class="big">Det proffene bruker</h2><p class="small" id="sub">Laster …</p>
+<div class="cats" id="cats"><ul style="grid-column:1/-1"><li><b>Mus:</b> Logitech G Pro X Superlight 2 (20), Logitech G Pro X3 Superstrike (13), Logitech G Pro X2 Superstrike (11), Razer Viper V4 Pro (7), Razer Viper V3 Pro (6).</li><li><b>Tastatur:</b> Wooting 60HE / 80HE (29), SteelSeries Apex Pro Mini (14), SteelSeries Apex Pro TKL (10), Razer Huntsman V3 Pro TKL / HE (9), IQUNIX, ATK, MelGeek (60 % HE) (6).</li><li><b>Skjerm:</b> ZOWIE XL2566K / XL2566X+ (360–400 Hz) (27), ZOWIE XL2586X / X+ (540–600 Hz) (23), ASUS ROG Swift PG259 / PG248 (360–720 Hz) (12), ZOWIE XQ2566X (400 Hz) (6), ZOWIE XL2546K (240 Hz) (5).</li><li><b>Musematte:</b> Artisan (Ninja FX, Type-99, Raiden) (23), ZOWIE G-SR / G-TR (8), Razer Gigantus V2 (8), SteelSeries QcK Heavy (7), Arcaloot (5).</li><li><b>Headset:</b> Logitech G Pro X3 Lightspeed (9), HyperX Cloud III (8), beyerdynamic (DT 990 Pro m.fl.) (8), HyperX Cloud II (7), Logitech G Pro X (6).</li><li><b>CS2:</b> ZywOo, ropz, flameZ, apEX, mezii, donk, sh1ro, magixx, zont1x, tN1R, Spinx, xertioN, torzsi, xelex, PR, m0NESY, NiKo, karrigan, TeSeS, kyousuke, bLitz, Techno4K, 910, nin9, cobra, XANTARES, woxic, Jimpphat, Wicadia, MAJ3R.</li><li><b>Valorant:</b> benjyfishy, SirMaza, RieNs, t3xture, MaKo, Karon, ZynX, Dambi, spikeziN, Lukxo, Neon, Blowz, erde, trent, leaf, Shanks, kiNgg, HYUNMIN, Sato, marteen, valyn, PROD, Cloud, kaajak, Minny, Lothar, free1ng, Yong, Flicker, apeX.</li><li><b>Fortnite:</b> Cooper, Bucke, Khanada, OliverOG, Ark, MrSavage, Clix, Reet, Veno, Muz, Batman Bugha, ilyynina, Kjaer, acorn, cold, Boltz, Nikof, Gotaga, Vanyak3kk, pollofn, Sky, Scroll, Rax, Queasy, shxrk, Felipersa, 916Gon, Malibuca, vicotryona, Eomzo.</li></ul></div>
+<div class="facts" id="facts"></div></section>
+<section class="w" style="margin-top:34px"><h2 class="big">Se hver proff</h2>
+<div class="tabs dk" id="tabs"></div><input class="find" id="find" type="search" placeholder="Søk etter spiller eller lag" aria-label="Søk etter spiller eller lag"><div class="ppl dk" id="ppl"></div>
+<div class="grid" style="margin-top:16px"><section class="card" id="pro"></section>
+<aside class="card plan"><h2>Slik leser du siden</h2><ul class="small">
+<li><b>Samme modell:</b> akkurat det proffen bruker, på lager i Norge.</li>
+<li><b>Nærmeste i Norge:</b> proffens modell selges ikke hos butikkene vi følger, så vi viser den nærmeste av samme type.</li>
+<li><b>Ikke i Norge:</b> signaturutgaver, prototyper og merker som bare selges direkte (som Wooting og Artisan).</li>
+<li>Ingen spiller har anbefalt noe på tekvelger.</li></ul></aside></div></section>
+</main>
+<footer style="padding:24px 16px;color:var(--mut);font-size:14px"><div class="w"><p>Utstyr og innstillinger er hentet fra ProSettings, med lenke til hver spiller. Ingen av spillerne har anbefalt noe på tekvelger. Tekvelger kan få provisjon når du kjøper via lenkene, men det påvirker aldri hva vi viser.</p></div></footer>
+<script>
+{
+const kr=n=>Math.round(n).toLocaleString('nb-NO')+' kr';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=v=>v==null?'–':String(v).replace('.',',');
+const GN={alle:'Alle spill',cs2:'CS2',val:'Valorant',fn:'Fortnite'};
+const CAT=[['mouse','Mus'],['keyboard','Tastatur'],['monitor','Skjerm'],['mousepad','Musematte'],['headset','Headset']];
+const LAB={cs2:['DPI','Sens','eDPI','Zoom'],val:['DPI','Sens','eDPI','Scoped'],fn:['DPI','Sens X','eDPI','Sens Y']};
+const COPY={cs2:p=>`sensitivity ${p.sens}; zoom_sensitivity_ratio ${p.zoom??1}`,val:p=>`Sensitivity ${p.sens}, scoped ${p.zoom??1}, ${p.dpi} DPI`,fn:p=>`X ${p.sens} %, Y ${p.zoom} %, ${p.dpi} DPI`};
+const ST={s:['Samme modell',''],n:['Nærmeste i Norge','n'],u:['Ikke på lager nå',''],x:['Ikke i Norge','']};
+let D=null,og='alle',g='cs2',i=0,alt=false,q='';
+const $=id=>document.getElementById(id);
+const buy=(pid,st)=>{const p=D.prod[pid];return p?`<a class="buyb" href="${esc(p[3])}" rel="noopener sponsored"><small>${st==='n'?'Ikke i Norge, nærmeste:':'Kjøp samme modell:'}</small><span class="bn">${esc(p[0])}</span><small>${kr(p[1])} hos ${esc(p[2])}</small></a>`:`<span class="buyb" style="background:var(--chip);color:var(--ink);justify-content:center">${st==='u'?'Ikke på lager i Norge nå':'Ikke å få kjøpt i Norge'}</span>`};
+function overview(){
+ const ps=D.pros.filter(p=>og==='alle'||p.g===og),N=ps.length;
+ $('gt').innerHTML=Object.keys(GN).map(k=>`<button data-o="${k}" aria-pressed="${k===og}">${GN[k]}</button>`).join('');
+ $('sub').textContent=`Utstyret til ${N} proffer${og==='alle'?' i CS2, Valorant og Fortnite':' i '+GN[og]}. Priser fra norske butikker, oppdatert hver dag. Utstyr fra ${D.src.name}, sjekket ${D.src.checked.split('-').reverse().join('.')}.`;
+ $('cats').innerHTML=CAT.map(([c,lab])=>{const m=new Map();let n=0;
+  ps.forEach(p=>p.gear.filter(x=>x[0]===c).forEach(x=>{n++;const o=m.get(x[2])||{n:0,s:x[3],u:x[4]};o.n++;m.set(x[2],o)}));
+  const L=[...m.entries()].sort((a,b)=>b[1].n-a[1].n||(b[1].u?1:0)-(a[1].u?1:0));if(!L.length)return'';const [w,o]=L[0];
+  return `<div class="cat"><span class="lbl">${lab}</span><div class="win">${esc(w)}</div><div class="cnt">${o.n} <span>av ${n} proffer</span></div><ul class="also">${L.slice(1,4).map(([f,x])=>`<li>${esc(f)}: ${x.n}</li>`).join('')}</ul>${buy(o.u,o.s)}</div>`}).join('');
+ const keys=og==='alle'?['cs2','val','fn']:[og],av=k=>{const v=D.pros.filter(p=>p.g===k&&p.e);return Math.round(v.reduce((a,p)=>a+p.e,0)/v.length)};
+ const mon=ps.filter(p=>p.gear.some(x=>x[0]==='monitor')),big=mon.filter(p=>p.gear.some(x=>x[0]==='monitor'&&/27"|AW2724|M10S/.test(x[1]+x[2]))).length;
+ const wl=ps.filter(p=>p.gear.some(x=>x[0]==='mouse'&&/Superlight|Superstrike|Viper V[34]|DeathAdder V[34] Pro|Harpe|HyperSpeed|Wireless|-DW|-EW|Beast|Maya|Starlight|NP-01S|XE/i.test(x[1]))).length;
+ $('facts').innerHTML=[[`${mon.length-big} av ${mon.length}`,'spiller på en 24–25 tommer skjerm, ikke 27'],[`${wl} av ${N}`,'bruker trådløs mus (minst)'],...keys.map(k=>[av(k),`snitt-eDPI i ${GN[k]}`])].slice(0,3).map(([b,t])=>`<div><b>${b}</b>${esc(t)}</div>`).join('');
+}
+function players(){
+ const L=D.pros.filter(p=>p.g===g&&(!q||(p.n+' '+p.t).toLowerCase().includes(q)));
+ $('tabs').innerHTML=['cs2','val','fn'].map(k=>`<button data-g="${k}" aria-pressed="${k===g}">${GN[k]}</button>`).join('');
+ $('ppl').innerHTML=L.map(p=>{const j=D.pros.indexOf(p);return `<button data-i="${j}" aria-pressed="${j===i}"><b>${esc(p.n)}</b><span>${esc(p.t)}</span></button>`}).join('')||'<p class="small">Ingen treff.</p>';
+ const p=D.pros[i],v=[p.dpi,p.sens,p.e,p.zoom];let sum=0,have=0,tot=0;
+ const rows=CAT.map(([c,lab])=>{const x=p.gear.find(y=>y[0]===c);if(!x)return'';tot++;
+  if(alt){const pr=D.prod[D.alt[c]];if(!pr)return'';sum+=pr[1];have++;return `<div class="row"><span class="k">${lab}</span><a href="${esc(pr[3])}" rel="noopener sponsored">${esc(pr[0])}</a><span class="pr">${kr(pr[1])}<small>${esc(pr[2])}</small></span></div>`}
+  const pr=D.prod[x[4]];if(pr){sum+=pr[1];have++}
+  const mid=`<div>${esc(x[1])}<br><span class="tag ${ST[x[3]][1]}">${ST[x[3]][0]}</span>${pr&&x[3]==='n'?` <span class="small">→ <a href="${esc(pr[3])}" rel="noopener sponsored">${esc(pr[0])}</a></span>`:''}</div>`;
+  return `<div class="row"><span class="k">${lab}</span>${mid}${pr?`<span class="pr">${kr(pr[1])}<small>${esc(pr[2])}</small></span>`:`<span class="na">${x[3]==='u'?'Ikke på lager nå':'Ikke å få kjøpt her'}</span>`}</div>`}).join('');
+ $('pro').innerHTML=`<div class="who"><div class="face" aria-hidden="true">${esc(p.n.slice(0,2).toUpperCase())}</div><div><span class="small">${GN[p.g]}</span><h2>${esc(p.n)}</h2><span class="small">${esc(p.t)}</span></div></div>
+ <div class="set">${LAB[p.g].map((l,j)=>`<div><b>${fmt(v[j])}</b><span>${l}</span></div>`).join('')}</div>
+ <button class="copy" id="cp">${p.g==='cs2'?'Kopier til CS2-konsollen':'Kopier innstillingene'}</button>
+ <h3>${alt?'Billigere oppsett med samme type utstyr':'Utstyret '+esc(p.n)+' bruker'}</h3>${rows}
+ <div class="tot"><div><span class="small">${alt?'Hele oppsettet':'Det du får kjøpt i Norge'+(have<tot?` (${have} av ${tot} deler)`:'')}</span><br><b>${kr(sum)}</b></div>
+ <button class="sw" id="sw">${alt?'Tilbake til '+esc(p.n)+' sitt oppsett':'Vis et billigere oppsett'}</button></div>
+ <p class="src">Kilde: <a href="${esc(p.url)}" rel="nofollow">${esc(D.src.name)}</a>. ${alt?'Alternativene er valgt etter vekt, brytertype og oppdateringsfrekvens.':'Laveste pris hos butikkene vi følger. Sjekk alltid prisen hos butikken.'}</p>`;
+}
+const draw=()=>{overview();players()};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!D)return;
+ if(b.dataset.o){og=b.dataset.o;if(og!=='alle'){g=og;q='';$('find').value='';i=D.pros.findIndex(p=>p.g===g);alt=false}draw()}
+ else if(b.dataset.g){g=b.dataset.g;q='';$('find').value='';i=D.pros.findIndex(p=>p.g===g);alt=false;players()}
+ else if(b.dataset.i){i=+b.dataset.i;alt=false;players()}
+ else if(b.id==='sw'){alt=!alt;players()}
+ else if(b.id==='cp'){const p=D.pros[i],t=COPY[p.g](p);try{await navigator.clipboard.writeText(t);b.textContent='Kopiert: '+t}catch(_){b.textContent=t}}});
+$('find').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();players()});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;i=D.pros.findIndex(p=>p.g===g);draw()}).catch(()=>{$('sub').textContent='Kunne ikke laste dataene. Prøv å laste siden på nytt.'});
+}
+</script></body></html>

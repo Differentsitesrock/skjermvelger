@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Dashboard</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f5ee);--mute:light-dark(#5a6168,#9fb3a8);--g:#00a862;--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#e3e7e5,#1d3a2c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,.big{font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--g);color:#fff;padding:28px 0 32px}
+header h1{font-size:clamp(28px,5vw,46px)}header p{margin:6px 0 0;opacity:.9}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:24px}
+.kpi div{border-top:1px solid rgba(255,255,255,.5);padding-top:8px}.kpi .big{font-size:clamp(26px,4vw,38px)}
+.kpi small{display:block;font-size:13px;opacity:.9}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:28px auto}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{font-size:24px}.u,.src,.note,.row small{color:var(--mute);font-size:13px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.row .big{font-size:26px}.row small{display:block}
+.chg{font-size:13px;color:var(--g)}.chg.neg{color:#d14}
+svg{width:100%;height:70px;display:block}
+.src{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}.src b{color:var(--ink);font-weight:600}
+.mist{background:var(--mist);padding:24px 0 32px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td.n{text-align:right}
+#lock{max-width:360px;margin:18vh auto;padding:0 20px}#lock input,#lock button{width:100%;font:inherit;font-size:16px;padding:12px;margin-top:10px;border-radius:8px;border:1px solid var(--line)}
+#lock button{background:var(--g);color:#fff;border:0;font-weight:600;cursor:pointer}#err{color:#d14;min-height:1.5em}
+</style></head><body>
+<form id="lock"><h1 style="font-size:28px">Dashboard</h1><input id="pw" type="password" placeholder="Passord" autocomplete="current-password" autofocus><label style="display:block;margin-top:8px;font-size:14px"><input id="rem" type="checkbox" style="width:auto;margin:0 6px 0 0">Husk på denne enheten</label><button>Åpne</button><p id="err"></p></form>
+<div id="app" hidden></div>
+<script>{
+const P={"s": "3exTuVuB+EQenoJW9F3Lkw==", "i": "c7JGb+NxyI+T8Kej", "c": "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"},$=id=>document.getElementById(id);
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>Math.round(n).toLocaleString('nb-NO');
+async function open(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(P.s),iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(P.i)},key,b(P.c))))}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const chg=(a,b)=>{if(!b)return'';const p=Math.round((a-b)/b*100);return`<span class="chg${p<0?' neg':''}">${p>0?'+':''}${p} % mot forrige 30 d</span>`};
+const line=s=>{const m=Math.max(1,...s);return s.map((y,i)=>`${(i/(s.length-1)*300).toFixed(1)},${(66-y/m*60).toFixed(1)}`).join(' ')};
+function render(D){
+ const mon=new Date().toISOString().slice(0,7),inc=D.income.filter(r=>r.month===mon),kr=r=>parseFloat(String(r.kr).replace(',','.'))||0;
+ const v30=sum(D.sites.map(s=>sum(s.visits.slice(-30)))),v60=sum(D.sites.map(s=>sum(s.visits.slice(-60,-30)))),c30=sum(D.sites.map(s=>sum(s.clicks.slice(-30))));
+ const krm=sum(inc.map(kr)),top=D.sites.map(s=>[s.name,sum(s.visits.slice(-30))]).sort((a,b)=>b[1]-a[1])[0];
+ const title=krm?`${nf(krm)} kr inn denne måneden`:v30?`${nf(v30)} besøk siste 30 dager, mest på ${top[0]}`:'Venter på de første besøkene';
+ const k=[['Besøkende, 30 d',nf(v30),chg(v30,v60).replace(/<[^>]+>/g,'')],['Klikk til partnere, 30 d',nf(c30),v30?(c30/v30*100).toFixed(1).replace('.',',')+' % av besøkene':''],['Inntekt denne mnd',nf(krm)+' kr',inc.length?'fra partnerrapporter':'ingen salg registrert ennå'],['Prosjekter',D.sites.length,'']];
+ $('app').innerHTML=`<header><div class="w"><h1>${esc(title)}</h1><p>Alle prosjekter samlet. Sist oppdatert ${esc(new Date(D.built).toLocaleString('nb-NO',{dateStyle:'medium',timeStyle:'short'}))}.${D.note?' '+esc(D.note):''}</p>
+ <div class="kpi">${k.map(x=>`<div><small>${esc(x[0])}</small><span class="big">${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div></div></header>
+ <div class="w sites">${D.sites.map(s=>{const v=sum(s.visits.slice(-30)),c=sum(s.clicks.slice(-30)),k=sum(D.income.filter(r=>r.site===s.host&&r.month===mon).map(kr));
+  return`<div class="card"><h2>${esc(s.host)}</h2><div class="u">${esc(s.what)}</div>
+  <div class="row"><div><small>Besøkende 30 d</small><span class="big">${nf(v)}</span><br>${chg(v,sum(s.visits.slice(-60,-30)))}</div><div><small>Klikk til partner</small><span class="big">${nf(c)}</span></div><div><small>Inntekt mnd</small><span class="big">${nf(k)} kr</span></div></div>
+  <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="Besøkende per dag, 90 dager"><polyline fill="none" stroke="#00a862" stroke-width="2" vector-effect="non-scaling-stroke" points="${line(s.visits)}"/></svg>
+  <div class="src">Besøk per dag, siste 90 dager${s.pages.length?'<br><b>Toppsider:</b> '+s.pages.map(p=>esc(p[0])+' ('+nf(p[1])+')').join(', '):''}${s.partners.length?'<br><b>Klikk til:</b> '+s.partners.map(p=>esc(p[0])+' ('+nf(p[1])+')').join(', '):''}${(s.events||[]).length?'<br><b>Hendelser:</b> '+s.events.map(p=>esc(p[0])+' ('+nf(p[1])+')').join(', '):''}</div></div>`}).join('')}</div>
+ <section class="mist"><div class="w"><h2 style="font-size:26px;margin-bottom:12px">Partnere og inntekt</h2>
+ <div style="overflow-x:auto"><table><thead><tr><th>Partner</th><th>Side</th><th>Status</th><th>Kroner denne mnd</th></tr></thead><tbody>
+ ${D.partners.map(p=>{const k=sum(inc.filter(r=>r.site===p.site&&r.partner===p.partner).map(kr));return`<tr><td>${esc(p.partner)}</td><td>${esc(p.site)}</td><td>${esc(p.status)}</td><td class="n">${nf(k)} kr</td></tr>`}).join('')}
+ </tbody></table></div><p class="note">Besøk og klikk telles uten cookies (GoatCounter). Inntekt hentes fra partnernes rapporter.</p></div></section>`;
+ $('lock').hidden=true;$('app').hidden=false}
+async function go(pw,remember){try{const D=await open(pw);if(remember)try{localStorage.setItem('dpw',pw)}catch(e){}render(D)}catch(e){$('err').textContent='Feil passord';try{localStorage.removeItem('dpw')}catch(e){}}}
+$('lock').addEventListener('submit',e=>{e.preventDefault();go($('pw').value,$('rem').checked)});
+let saved=null;try{saved=localStorage.getItem('dpw')}catch(e){}if(saved)go(saved,false);
+}</script>
+</body></html>
