@@ -1,0 +1,82 @@
+/* Tekvelger-ordboka: felles for alle kategorier. Stabile nøkler brukes av produktkortene (#ordbok-<nøkkel>).
+   g = grupper (s=skjerm, m=mus, t=tastatur). Tekster: kort, ærlig og litt jovial. */
+const ORDBOK={
+hzfps:{g:'s',a:'hz',t:'Hz og FPS',k:'Hvor mange bilder skjermen viser, og hvor mange PC-en lager.',i:'Hz er hvor mange ganger i sekundet skjermen tegner nytt bilde. FPS er hvor mange bilder grafikkortet rekker å lage. Du får aldri mer enn det laveste av de to. (Og «FPS-spill» er noe helt annet: skytespill sett gjennom egne øyne.)',r:'Til jobb holder 60–100 Hz fint. Til spill er 144–180 Hz «sweet spot», og 240 Hz+ er for deg som tar e-sport på alvor. Derfor spør vi om alderen på PC-en: Hz du ikke får brukt, er bortkastede kroner.'},
+opplosning:{g:'s',a:'res',t:'Oppløsning og PPI',k:'Hvor mange piksler, og hvor tett de sitter.',i:'1080p er 1920×1080, 1440p er 2560×1440 og 4K er 3840×2160. PPI (piksler per tomme) sier hvor skarp teksten blir: 24" 1080p har ca. 92, 27" 1440p ca. 109 og 27" 4K ca. 163.',r:'27" 1440p er den store vinneren for de fleste. Fra ca. 135 PPI blir tekst knivskarp, og det merker Mac-brukere best. 4K til spill krever et kraftig grafikkort.'},
+panel:{g:'s',a:'oled',t:'IPS, VA og OLED',k:'De tre paneltypene, og hva de er gode og dårlige på.',i:'IPS er allrounderen med gode farger, men svart blir litt grått i mørke rom. VA har dyp svart og høy kontrast, men kan gi «smearing» i raske, mørke scener. OLED lyser hver piksel selv: perfekt svart og lynrask, men kan få innbrenning hvis samme bilde står i tusenvis av timer.',r:'IPS er det trygge valget til nesten alt. VA er fint til film og rolige spill. OLED er det beste du får kjøpt til spill. Bruker du den til kontorjobb hele dagen, sjekk at garantien dekker innbrenning.'},
+bevegelse:{g:'s',a:'respons',t:'Responstid og G-Sync/FreeSync',k:'For deg som vil ha knivskarp bevegelse i spill.',i:'Responstid er hvor fort en piksel bytter farge. «1 ms» på esken er optimistisk, så stol mer på tester fra RTINGS og TFTCentral. G-Sync og FreeSync (VRR) får skjermen til å vente på grafikkortet, så bildet ikke rives.',r:'OLED er raskest, og gode IPS-skjermer er raske nok for de fleste. VRR har nesten alle spillskjermer i dag. Fint å ha, men ikke noe å betale ekstra for.'},
+lys:{g:'s',a:'hdr',t:'HDR, lysstyrke og farger',k:'Nits, HDR-klistremerker og fargerom.',i:'Lysstyrke måles i nits. Vanlig bruk trenger 250–350 nits, ekte HDR mye mer. Fargedekning (sRGB, DCI-P3) sier hvor mange farger skjermen viser riktig.',r:'«HDR400» på en vanlig IPS er mest et klistremerke. Vil du ha HDR som merkes, se etter OLED eller mini-LED. Til foto og video vil du ha nær 100 % sRGB og helst over 90 % DCI-P3.'},
+bredde:{g:'s',a:'ultrawide',t:'Ultrawide og buet',k:'Ekstra bred skjerm, gjerne med bue.',i:'Ultrawide er 21:9 i stedet for vanlige 16:9. En 34" ultrawide er omtrent like høy som en 27", bare mye bredere. Bue oppgis som radius: 1800R er en sirkel med 1,8 meters radius, og lavere tall gir mer bue.',r:'Herlig til regneark, redigering og bilspill. Bue gir mening fra ca. 32" og på ultrawide. På en 24" er den mest pynt. Noen spill og videomøter gir svarte felt på sidene.'},
+laptop:{g:'s',a:'usbc',t:'USB-C, strøm og KVM',k:'Én kabel til laptopen, og to PC-er på samme tastatur.',i:'Med USB-C Power Delivery viser skjermen bildet og lader laptopen samtidig. Tallet i watt sier hvor mye strøm den gir. KVM lar deg bytte mellom to maskiner med samme tastatur og mus.',r:'Har du jobb-laptop eller Mac, er dette gull. 65 W holder for de fleste laptoper, men store ytelsesmaskiner som MacBook Pro 16\" vil ha 90 W eller mer for å lade fullt under last. KVM er genialt for hjemmekontor med jobb-PC og privat PC.'},
+hdmi21:{g:'s',t:'HDMI, DisplayPort og maks Hz',k:'Kabelen og porten avgjør hvor mange Hz du faktisk får.',i:'HDMI 2.0 klarer omtrent 4K i 60 Hz, 1440p i 144 Hz og 1080p i 240 Hz. HDMI 2.1 klarer 4K i 144 Hz og mer, og 4K 120 Hz med VRR fra PS5 og Xbox. DisplayPort 1.4 klarer 1440p i 240 Hz, og med komprimering (DSC) både 4K i 240 Hz og 1440p i 500 Hz. DisplayPort 2.1 tar resten. Grensen på 120 Hz kommer fra konsollene, ikke fra HDMI.',r:'Til PS5 og Xbox: HDMI 2.1. Til PC: DisplayPort hvis både skjermen og grafikkortet har det, ellers HDMI 2.1. Bruk kabelen som fulgte med, og sjekk at Hz er slått på i Windows. Se tabellen under «Praktisk: få full Hz ut av skjermen».'},
+vesa:{g:'s',t:'Høydejustering og VESA',k:'Nakken din vil takke deg.',i:'En god fot kan heves, senkes og vippes. VESA er standard skruehull bak på skjermen (oftest 100×100 mm) for veggfeste eller skjermarm.',r:'Mangler skjermen høydejustering, men har VESA, er en skjermarm til noen hundrelapper en god redning.'},
+sensor:{g:'m',t:'Sensor og DPI',k:'Øyet under musa, og hvor langt pekeren flytter seg.',i:'Optiske sensorer leser overflaten tusenvis av ganger i sekundet. DPI (eller CPI) sier hvor langt pekeren flytter seg når du flytter musa.',r:'«26 000 DPI» er markedsføring. De fleste spiller på 400–1600 DPI, og alle kjente merker har gode nok sensorer i dag. Velg heller på form og vekt.'},
+polling:{g:'m',t:'Pollingrate',k:'Hvor ofte musa sier fra til PC-en hvor den er.',i:'1000 Hz betyr hvert millisekund. Nye spillmus går til 4000 og 8000 Hz.',r:'1000 Hz er mer enn nok for nesten alle. 4K–8K kan merkes litt på 240 Hz+-skjermer, men bruker mer batteri.'},
+vekt:{g:'m',t:'Vekt',k:'Lettere mus er lettere å svinge rundt. Med vilje.',i:'Kontormus veier ofte 80–140 g. Moderne spillmus for skytespill ligger på 45–65 g.',r:'Til FPS-spill er under 65 g et godt mål. Til jobb betyr vekt lite, der vinner form og komfort.'},
+grep:{g:'m',t:'Grep og form',k:'Palm, claw eller fingertip: hvordan du holder musa.',i:'Palm: hele hånda hviler på musa. Claw: håndflaten hviler bak, fingrene er bøyd. Fingertip: bare fingertuppene berører musa.',r:'Palm-grep liker store, høye mus. Fingertip liker små og lette. Mål hånda fra håndrot til langfinger, og bruk filteret vårt.'},
+tradlos:{g:'mt',t:'Trådløs: 2,4 GHz eller Bluetooth',k:'Dongle er raskest. Bluetooth er praktisk til laptop.',i:'2,4 GHz med egen USB-dongle er like raskt som kabel. Bluetooth trenger ingen dongle, men har litt mer forsinkelse.',r:'Til spill: 2,4 GHz. Til laptop og reise: Bluetooth. Mange produkter har begge deler.'},
+brytere:{g:'t',a:'taktil',t:'Lineær, taktil eller klikkete',k:'Hvordan tasten føles på vei ned.',i:'Lineær (ofte rød) glir rett ned uten kul. Taktil (ofte brun) har en liten kul du kjenner når tasten registreres. Klikkete (ofte blå) har kul pluss et tydelig klikk.',r:'Lineær er favoritten til mange gamere. Taktil er et godt kompromiss for deg som skriver mye. Klikkete er herlig for deg og irriterende for alle rundt, så unngå det på åpent kontor.'},
+spillbrytere:{g:'t',a:'magnetisk',t:'Rapid trigger og aktivering',k:'Magnetiske brytere, aktiveringskraft og pre-travel.',i:'Aktiveringskraft (gram) er hvor hardt du må trykke, pre-travel (mm) hvor langt. Magnetiske Hall-effect-brytere lar deg justere dette selv, og rapid trigger slipper tasten idet du løfter fingeren.',r:'Et ekte fortrinn i Valorant og CS. Lett og kort er raskt, men gir flere feiltrykk. Til vanlig skriving merker du lite.'},
+hotswap:{g:'t',t:'Hot-swap',k:'Bytt brytere uten loddebolt.',i:'Bryterne sitter i sokler og kan trekkes ut og byttes.',r:'Perfekt hvis du er nysgjerrig på andre brytere eller vil fikse en tast som tuller. Første steg ned i kaninhullet.'},
+storrelse:{g:'t',t:'Størrelser (full, TKL, 75 %, 60 %)',k:'Hvor mange taster du faktisk trenger.',i:'Fullstørrelse har numerisk tastatur. TKL (tenkeyless) dropper det. 75 % og 65 % pakker piltastene tettere. 60 % fjerner piltastene og F-raden.',r:'TKL eller 75 % gir mer plass til musa og passer de fleste. Jobber du mye med tall, ta fullstørrelse.'},
+layout:{g:'t',t:'Nordisk layout (ISO)',k:'Æ, Ø og Å der de skal være.',i:'Nordisk layout er ISO med stor Enter og egne taster for æ, ø og å. Amerikansk (ANSI) mangler dem.',r:'Vi viser nordisk layout som standard. Mange entusiastbrett finnes bare i amerikansk utgave, og da sier vi tydelig fra.'}
+};
+const ORD_ALIAS={hz:'hzfps',fps:'hzfps',res:'opplosning',ppi:'opplosning',ips:'panel',va:'panel',oled:'panel',innbrenning:'panel',respons:'bevegelse',vrr:'bevegelse',hdr:'lys',farger:'lys',ultrawide:'bredde',buet:'bredde',usbc:'laptop',kvm:'laptop',dpi:'sensor',lineaer:'brytere',taktil:'brytere',klikkete:'brytere',magnetisk:'spillbrytere',aktivering:'spillbrytere'};
+const ORD_ART=(()=>{const M='<rect x="22" y="14" width="76" height="46" rx="4"/><path d="M52 72h16M60 60v12"/>',A='#f2a541',m=(x,y)=>`<path d="M${x} ${y}c0-14 8-22 18-22s18 8 18 22v20c0 10-8 16-18 16s-18-6-18-16z"/><path d="M${x+18} ${y-22}v14"/>`,K=(x,y,c)=>`<rect x="${x}" y="${y}" width="28" height="22" rx="3"/><rect x="${x+5}" y="${y+4}" width="18" height="12" rx="2" stroke="${c||A}"/>`;
+return {
+hz:M+`<path d="M30 46l8-16 8 16 8-16 8 16 8-16 8 16 8-16" stroke="${A}"/>`,
+fps:M+`<rect x="32" y="24" width="14" height="18" stroke="${A}"/><rect x="50" y="24" width="14" height="18" stroke="${A}" opacity=".7"/><rect x="68" y="24" width="14" height="18" stroke="${A}" opacity=".4"/>`,
+res:M+`<path d="M30 22h20M30 22v12M90 52H70M90 52V40" stroke="${A}"/><path d="M40 30h40v20H40z" stroke-dasharray="3 3"/>`,
+ppi:`<circle cx="60" cy="40" r="26"/><path d="M78 58l16 16"/>`+[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${47+c*7}" y="${27+r*7}" width="5" height="5" stroke="${A}"/>`).join('')).join(''),
+ips:M+`<path d="M8 30l40 7M8 44l40 0M8 58l40-7" stroke="${A}"/>`,
+va:M+`<rect x="30" y="22" width="30" height="30" fill="#16302f"/><rect x="60" y="22" width="30" height="30" stroke="${A}"/>`,
+oled:M+`<circle cx="44" cy="37" r="5" stroke="${A}"/><circle cx="60" cy="37" r="5"/><circle cx="76" cy="37" r="5" stroke="${A}"/><path d="M44 27v-4M76 27v-4" stroke="${A}"/>`,
+innbrenning:M+`<path d="M28 52h64M28 22h18" stroke="${A}" opacity=".5"/><path d="M60 26c6 6 6 12 0 18-6-6-6-12 0-18z" stroke="${A}"/>`,
+respons:M+`<path d="M34 37h30" stroke="${A}"/><path d="M68 37h6M78 37h4M86 37h2" stroke="${A}" opacity=".5"/><circle cx="34" cy="37" r="4" stroke="${A}"/>`,
+vrr:M+`<path d="M30 30h60M30 44h24M62 44h28" stroke="${A}"/><path d="M58 40l-4 8" stroke="${A}"/>`,
+hdr:M+`<circle cx="60" cy="37" r="8" stroke="${A}"/><path d="M60 21v5M60 48v5M44 37h5M71 37h5M49 26l3 3M68 45l3 3M71 26l-3 3M52 45l-3 3" stroke="${A}"/>`,
+farger:`<path d="M60 12L94 66H26z"/><path d="M60 22L84 60H36z" stroke="${A}"/><circle cx="60" cy="46" r="3" stroke="${A}"/>`,
+ultrawide:`<rect x="6" y="18" width="108" height="40" rx="4"/><path d="M52 70h16M60 58v12"/><path d="M14 38h92" stroke="${A}" stroke-dasharray="4 4"/>`,
+buet:`<path d="M10 20q50 14 100 0v38q-50 14-100 0z"/><path d="M52 74h16M60 64v10"/><path d="M60 30v18" stroke="${A}"/>`,
+usbc:M+`<rect x="44" y="64" width="32" height="10" rx="5" stroke="${A}"/><path d="M58 28l-6 10h8l-6 10" stroke="${A}"/>`,
+kvm:`<rect x="6" y="20" width="36" height="24" rx="3"/><rect x="78" y="20" width="36" height="24" rx="3"/><rect x="48" y="54" width="24" height="14" rx="3" stroke="${A}"/><path d="M24 44v10h24M96 44v10H72" stroke="${A}"/>`,
+hdmi21:`<path d="M30 30h60v12l-8 10H38l-8-10z"/><path d="M42 38h36" stroke="${A}"/>`,
+vesa:`<rect x="26" y="12" width="68" height="56" rx="4"/><circle cx="46" cy="30" r="3" stroke="${A}"/><circle cx="74" cy="30" r="3" stroke="${A}"/><circle cx="46" cy="50" r="3" stroke="${A}"/><circle cx="74" cy="50" r="3" stroke="${A}"/>`,
+dpi:m(30,40)+`<path d="M76 40h30M98 32l8 8-8 8" stroke="${A}"/>`,
+polling:m(30,40)+`<path d="M74 30q8 10 0 20M84 24q14 16 0 32M94 18q20 22 0 44" stroke="${A}"/>`,
+vekt:`<path d="M30 70l10-40h40l10 40z"/><path d="M50 30a10 10 0 1120 0" /><path d="M48 56h24" stroke="${A}"/>`,
+grep:m(42,46)+`<path d="M34 30q8-14 22-12M86 30q-8-14-22-12M60 8v8" stroke="${A}"/>`,
+sensor:`<path d="M34 16c0-6 52-6 52 0v48c0 8-52 8-52 0z"/><circle cx="60" cy="48" r="6" stroke="${A}"/><path d="M60 54v18M54 70l6 6 6-6" stroke="${A}"/>`,
+tradlos:m(20,40)+`<rect x="80" y="44" width="22" height="12" rx="2" stroke="${A}"/><path d="M66 30q6 6 0 12M74 24q12 12 0 24" stroke="${A}"/>`,
+lineaer:K(46,34)+`<path d="M60 8v20M54 22l6 6 6-6" stroke="${A}"/>`,
+taktil:K(46,34)+`<path d="M60 8v8q6 4 0 8v4M54 22l6 6 6-6" stroke="${A}"/>`,
+klikkete:K(46,34)+`<path d="M30 20l8 6M90 20l-8 6M60 8v10" stroke="${A}"/>`,
+magnetisk:K(46,40)+`<path d="M48 10v14a12 12 0 0024 0V10" stroke="${A}"/><path d="M44 10h8M68 10h8"/>`,
+aktivering:K(46,40)+`<path d="M30 40v22M26 44l4-4 4 4M26 58l4 4 4-4" stroke="${A}"/><path d="M84 18h16" stroke="${A}"/>`,
+hotswap:K(24,40,'#7cc4c0')+`<rect x="74" y="20" width="18" height="16" rx="2" stroke="${A}"/><path d="M83 38v12M66 50h-8" stroke="${A}"/>`,
+storrelse:`<rect x="6" y="24" width="108" height="34" rx="3"/><path d="M84 24v34" stroke="${A}" stroke-dasharray="3 3"/><path d="M14 34h62M14 42h62M14 50h62"/>`,
+layout:K(14,30,'#7cc4c0')+K(46,30)+K(78,30,'#7cc4c0')+`<path d="M56 38h8M60 34v8" stroke="${A}"/>`
+}})();
+function ordArt(k){k=(ORDBOK[k]&&ORDBOK[k].a)||k;return `<svg viewBox="0 0 120 80" fill="none" stroke="#16302f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ORD_ART[k]||''}</svg>`}
+/* Produktkort: spesifikasjonsnøkkel (+ verdi) -> ordbok-nøkkel. */
+const ORD_SPEC={hz:'hz',res_w:'res',ppi:'ppi',curved:'buet',usbc_pd_w:'usbc',weight_g:'vekt',polling_hz:'polling',shape:'grep',sensor:'sensor',wireless:'tradlos',force_g:'aktivering',tactile_g:'aktivering',pretravel_mm:'aktivering',adjustable:'magnetisk',tech:'magnetisk',size:'storrelse',layout:'layout',hotswap:'hotswap'};
+function ordKey(k,t){t=String(t||'').toLowerCase();if(k==='panel')return /oled/.test(t)?'oled':/va/.test(t)?'va':/ips/.test(t)?'ips':'';
+  if(k==='feel'||k==='switch')return /klikk/.test(t)?'klikkete':/taktil/.test(t)?'taktil':/line/.test(t)?'lineaer':/magnet/.test(t)?'magnetisk':'';return ORD_SPEC[k]||''}
+function ordA(key,html){key=ORD_ALIAS[key]||key;const el=document.getElementById('ordbok'),g=el&&el.dataset.g;return ORDBOK[key]&&(!g||ORDBOK[key].g.includes(g))?`<a class="ordl" href="#ordbok-${key}" data-ord="${key}">${html}</a>`:html}
+function ordSpec(k,t,html){return ordA(ordKey(k,t),html)}
+function renderOrdbok(first){const el=document.getElementById('ordbok');if(!el)return;const sel=el.dataset.g||'';
+  const keys=Object.keys(ORDBOK).filter(k=>!sel||ORDBOK[k].g.includes(sel)).sort((a,b)=>(ORDBOK[b].g.includes(first)?1:0)-(ORDBOK[a].g.includes(first)?1:0));
+  el.querySelector('.ogrid').innerHTML=keys.map(k=>{const o=ORDBOK[k];return `<details class="ocard" id="ordbok-${k}"><summary><span class="oart">${ordArt(k)}</span><span class="ot"><b>${o.t}</b><small>${o.k}</small></span><i aria-hidden="true">+</i></summary><div class="ocopy"><p>${o.i}</p><p><b>Hva betyr det for deg?</b> ${o.r}</p></div></details>`}).join('')}
+function ordOpen(key){let d=document.getElementById('ordbok-'+key);const el=document.getElementById('ordbok');
+  if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-ord]');if(a){e.preventDefault();ordOpen(a.dataset.ord);return}});
+document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('ordbok');if(el)renderOrdbok(el.dataset.first)});
+/* Felles prisvurdering: sammenligner med lignende produkter på lager (samme cls-nøkkel). */
+function priceVerdict(p,all,cls,kind,x,strong){const me=cls(p);if(me==null)return null;const kr=v=>Math.round(v).toLocaleString('nb-NO')+' kr',pr=p.o[0][1];
+  const peers=all.filter(q=>cls(q)===me).map(q=>q.o[0][1]).sort((a,b)=>a-b);if(peers.length<4)return null;
+  const med=peers[peers.length>>1],d=pr-med,rank=peers.indexOf(pr),n=` (${kind}, ${peers.length} på lager)`;
+  if(rank<=Math.floor(peers.length*0.15)&&d<0)return ['good',`<b>Godt kjøp.</b> ${kr(-d)} under midtprisen for lignende${n}.`];
+  if(d>Math.max(med*0.25,200))return x.length||strong?['ok',`<b>Dyrere enn snittet, men du får noe for det:</b> ${(x.length?x:['sterke tester']).join(', ')}. Lignende koster rundt ${kr(med)}. Trenger du ikke dette, sparer du ${kr(d)}.`]:['meh',`<b>Neppe verdt prisen.</b> Lignende${n} koster rundt ${kr(med)}, og vi finner lite som forsvarer de ekstra ${kr(d)}.`];
+  if(d<0)return ['good',`<b>Fornuftig pris.</b> Litt under midtprisen (${kr(med)}) for ${kind}.`];
+  return ['ok',`<b>Vanlig pris</b> for ${kind}: midtprisen er ${kr(med)}.${x.length?' Pluss: '+x.join(', ')+'.':''}`]}
+const vdBox=v=>v?`<div class="vd ${v[0]}">${v[1]}</div>`:'';

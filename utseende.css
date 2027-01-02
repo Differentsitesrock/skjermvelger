@@ -1,0 +1,114 @@
+/* Utseendet på de fem velgersidene (Audun 2026-12-30): kort topp, tette kort, mørk resultatflate, bevegelse. Ligger oppå sidenes egne stiler, lastes ikke av kjøpeguidene. */
+:root{--dyp:#0d2324}
+.hero{padding:22px 0 26px;background:linear-gradient(150deg,var(--p0),var(--p1) 85%)}
+.hero h1{font-size:clamp(24px,3vw,34px);max-width:none;margin:0 0 4px}.hero .lead{font-size:15px;margin:0;max-width:none}
+.hero .step{margin:16px 0 8px;font-size:14px;letter-spacing:0;text-transform:none;color:#fff}
+.hero .tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.hero .tile{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"a t" "a n";column-gap:10px;row-gap:0;min-height:68px;padding:9px 12px;text-align:left;align-content:center;align-items:center;border-radius:12px}
+.tile .art{grid-area:a;margin:0}.tile .art,.tile .art svg{width:44px;height:44px}.tile b{grid-area:t;align-self:end;font-size:15px}.tile em{grid-area:n;align-self:start;margin:0}.tile i{display:none}
+.hero .jsub{padding:8px 12px;border-radius:12px}.hero .jsub svg{width:32px;height:32px}.hero .subs{max-width:none}
+.hero .pricebox{max-width:none;padding:12px 14px;border-radius:12px}
+.histt{font-size:13px;color:var(--m0);margin-bottom:2px;font-variant-numeric:tabular-nums}
+.hist{height:62px;gap:3px;align-items:stretch}.hist button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;padding:0;border:0;background:none;color:var(--m0);border-radius:4px}
+.hist small{font-size:11px;line-height:14px;text-align:center;opacity:.75}.hist i{flex:none;border-radius:3px 3px 0 0;background:rgba(124,196,192,.35);transition:background .15s}
+.hist .in i{background:var(--m1)}.hist .in small{opacity:1}.hist button:disabled{cursor:default}
+.hist button:focus-visible{outline:2px solid var(--amb);outline-offset:1px}
+@media(hover:hover){.hist button:not(:disabled):is(:hover,:has(~button:not(:disabled):hover)) i{background:#a5dcd8}#hist button:not(:disabled):hover i{background:var(--amb)}.hist button:hover small{opacity:1;font-weight:800}}
+.axis{margin-bottom:4px}.prow{margin:2px 0 8px}.prow b{font-size:20px;min-width:150px}
+.hero .chip{padding:6px 12px;font-size:13.5px}.hero .fbox{gap:10px 18px}.hero .fbox label{text-transform:none;letter-spacing:0;font-size:13px;margin-bottom:4px;opacity:1}
+.hero .body{max-width:none}
+.hero .ordsnar{margin:0;font-size:14px}.hero .counter{margin:0;justify-content:flex-end}
+.flere{display:none}
+@media(min-width:900px){
+ .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:20px}
+ .hero .wrap>*{grid-column:1/-1}
+ .hero #s2{grid-column:1;grid-row:20}.hero #s2+.pricebox{grid-column:1;grid-row:21}.hero #s3{grid-column:2;grid-row:20}.hero #hflt{grid-column:2;grid-row:21;align-content:start}
+ .hero #s2+.pricebox{display:flex;flex-direction:column}.hero #s2+.pricebox .hist{flex:1;min-height:62px}
+ .hero .ordsnar{grid-column:1;grid-row:22;align-self:center;margin-top:16px}.hero .counter{grid-column:2;grid-row:22;margin-top:16px}
+}
+/* Inngangene («Jobb og kontor», «Spill» …) er det viktigste valget på siden og skal være i fokus (Audun 2026-12-30) */
+.hero .tiles{gap:10px}.hero .tile{grid-template-columns:52px 1fr;column-gap:10px;min-height:88px;padding:13px 10px 13px 12px;border-radius:14px}
+.tile .art,.tile .art svg{width:52px;height:52px}.tile b{font-size:16.5px;line-height:1.2}.tile em{font-size:13.5px;margin-top:2px}
+@media(min-width:900px) and (max-width:1150px){.hero .tile{grid-template-columns:42px 1fr;column-gap:9px;padding:12px 10px}.tile .art,.tile .art svg{width:42px;height:42px}.tile b{font-size:15.5px}}
+/* Resultatene */
+#res{padding:26px 0 34px;position:relative;overflow:hidden}#res .wrap{position:relative}
+#res h2{font-size:26px}#res .sub{margin:0 0 12px;font-size:15px}.sortbar{margin-bottom:14px}
+.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list>p{grid-column:1/-1}
+.list .card{display:flex;flex-direction:column;gap:10px;padding:14px;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(13,35,36,.1),0 6px 18px -8px rgba(13,35,36,.22);transition:box-shadow .2s,transform .2s;counter-increment:plass}
+.list{counter-reset:plass}
+.list .card .main{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;flex:1}
+.list .card .main>.til-vare,.list .card .main>.noimg{float:none;width:auto;margin:0;position:relative;display:grid;place-items:center;height:124px;aspect-ratio:auto;background:var(--plate,#eef5f3);border-radius:10px;overflow:hidden}
+.list .card .pic{width:86%;height:104px;aspect-ratio:auto;margin:0;background:none;mix-blend-mode:multiply;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.noimg svg{width:56px;height:56px;color:var(--m1)}
+.list .card h3{margin:0;min-height:0;font-size:17px;line-height:1.25}.list .tag{margin-bottom:5px}
+.hv{margin-top:6px;font-size:14.5px;line-height:1.4}.hv li{margin:4px 0;padding-left:25px}
+.men{margin-top:7px;padding:0;background:none;font-size:14.5px;line-height:1.4;color:#6d4a10}
+.mer{margin-top:2px}.mer>summary{min-height:36px}
+.list .price{border:0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,auto);gap:0 12px;align-items:center}
+.prisrad{justify-content:flex-start}.list .price .big{font-size:24px;line-height:1}.list .price .shop{grid-column:1;font-size:13.5px;line-height:1.35}.list .price .src{grid-column:1;font-size:12.5px;line-height:1.4}
+.list .price>:not(.prisrad,.shop,.src,.btn){grid-column:1/-1;margin-top:8px}.list .price .btn{grid-column:2;grid-row:1;padding:11px 16px}
+.list .price .btn[href*="partner-ads.com"]{margin-bottom:0}
+.list .price .pd{grid-column:1/-1;margin-top:8px;padding:6px 10px;font-size:13.5px}
+.pf-b{border:0}
+@media(hover:hover){.list .card:hover{box-shadow:0 2px 4px rgba(13,35,36,.1),0 16px 30px -10px rgba(13,35,36,.35)}}
+.list:has(.mer[open]) .card{align-self:start}
+@media(max-width:899px){.list{grid-template-columns:minmax(0,1fr)}}
+.list .price:not(:has(.btn[href*="partner-ads.com"])) .src{grid-column:2;text-align:center}
+/* Førstevalget: stort, over begge kolonnene */
+@media(min-width:900px){
+ .list .card.nr1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;padding:16px}
+ .nr1 .main{grid-template-columns:260px minmax(0,1fr)!important;gap:20px!important}
+ .nr1 .main>.til-vare,.nr1 .main>.noimg{height:auto!important;min-height:210px}.nr1 .pic{height:190px!important}
+ .nr1 h3{font-size:22px!important}
+ .nr1 .price{border:0!important;padding:4px 0 0 20px!important;border-left:1px solid var(--line)!important;grid-template-columns:1fr!important;align-content:start;gap:4px!important}
+ .nr1 .price>*{grid-column:1!important;text-align:left!important}.nr1 .price .btn{text-align:center!important}.nr1 .price .btn{grid-row:auto!important;margin-top:8px}.nr1 .big{font-size:32px!important}.nr1 .price .btn[href*="partner-ads.com"]{margin-bottom:20px}
+}
+@media(max-width:899px){
+ .list .card .main{grid-template-columns:96px minmax(0,1fr);gap:0 12px}
+ .list .card .main>.til-vare,.list .card .main>.noimg{height:96px}.list .card .pic{height:80px}
+ .hero .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .tile{grid-template-columns:40px 1fr;column-gap:9px;min-height:70px;padding:9px 10px}.tile .art,.tile .art svg{width:40px;height:40px}.tile b{font-size:15.5px;line-height:1.15}
+ .hero .tile:last-child:nth-child(odd){grid-column:1/-1}
+ .hist{height:54px}.axis{margin-bottom:2px}.prow{margin:0 0 6px;gap:8px}.prow b{font-size:17px;min-width:0;width:150px}.prow input{min-width:120px}
+ .hero .chips{gap:6px}.hero .chip{padding:7px 11px;font-size:13px}
+ #s3{display:none}.flere{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1.5px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.07);color:#fff;font-weight:700;font-size:14px}.flere span{opacity:.75;font-weight:400}
+ .flere i{font-style:normal;font-size:20px;transition:transform .25s}.flere[aria-expanded=true] i{transform:rotate(45deg)}
+ #hflt{margin-top:6px}#hflt.lukket{display:none}
+ .hero .ordsnar{margin:10px 0}.hero .counter{justify-content:space-between;flex-wrap:nowrap;gap:10px}.counter .n{font-size:14px;line-height:1.3}.go{flex:none;padding:12px 18px}
+}
+@media(max-width:899px){.bgfig{display:none}.list .card.nr1 .main{display:block}.nr1 .main>.til-vare,.nr1 .main>.noimg{float:left!important;width:96px!important;margin:0 12px 8px 0!important}.nr1 :is(.hv-led,.hv,.men,.mer){clear:both}}
+@media(max-width:480px){.list .price{grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.list .price .btn{padding:11px 13px;min-width:112px}.list .price .big{font-size:22px}.prisrad{gap:0}.list .prisknapp{gap:5px}.list .prisknapp i{width:28px}.list .pf-b{width:40px}}
+@media(max-width:380px){.list .price{grid-template-columns:1fr}.list .price .btn{grid-column:1;grid-row:auto;margin-top:8px}}
+/* Bakgrunner */
+.bgfig .d{stroke-width:1.3}.bgfig{width:400px;height:400px;right:max(-60px,calc(50% - 640px));top:-30px;stroke-width:2.6;transform:rotate(-8deg);position:absolute;pointer-events:none;color:var(--m1)}
+.hero{background:linear-gradient(170deg,var(--p1),#174c52 60%,#123a3e)}
+#res{background:radial-gradient(900px 600px at 85% 8%,#1f6f7866,transparent),linear-gradient(#123a3e,var(--dyp) 700px)}
+#res :is(h2){color:#fff}#res :is(.sub,.snote,.sortbar label){color:var(--m0)}
+.sortbar .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}.sortbar .chip.on{background:var(--m0);color:var(--p0);border-color:var(--m0)}
+.bgfig{opacity:.3}
+/* Bevegelse */
+@media(prefers-reduced-motion:no-preference){
+ .tile .art :is(path,rect,circle){stroke-dasharray:1;stroke-dashoffset:0}
+ .tile:is(:hover,.on) .art :is(path,rect,circle){animation:tegn .8s ease-out both}
+ .go{transition:transform .15s}.go:hover{transform:translateY(-2px)}.go:active,.chip:active,.tile:active{transform:scale(.97)}
+ .bgfig{animation:flyt 16s ease-in-out infinite alternate}
+ .chip,.jsub{transition:background .18s,color .18s,transform .1s}
+}
+@keyframes tegn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes flyt{to{transform:translate(-26px,22px) rotate(2deg)}}
+/* Inngangene er hovedsaken (Audun 2026-12-30): lyse og store, mens pris og ønsker under er dempet. «Vet ikke ennå» er med, men roper ikke. */
+.hero h1+.lead+.step{font-size:20px;font-weight:800;margin:20px 0 12px}
+.hero .tiles{gap:12px}
+.hero .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;min-height:172px;padding:18px 16px 16px;border:0;border-radius:18px;background:linear-gradient(165deg,#fff,var(--m0));color:var(--p0);box-shadow:0 10px 26px rgba(0,0,0,.24);position:relative}
+.tile .art,.tile .art svg{width:68px;height:68px}.tile .art{margin:-4px 0 8px -4px;color:var(--p1)}
+.tile b{font-size:18.5px;line-height:1.15}.tile i{display:block;font-size:13px;line-height:1.3;opacity:.8;margin-top:4px}.tile em,.tile.on em{font-size:13.5px;color:#8a5a00;margin:auto 0 0;padding-top:8px}
+.hero .tile:hover{background:#fff;transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.32)}
+.hero .tile.on,.hero .tile.on:hover{background:#fff;box-shadow:0 0 0 4px var(--amb),0 12px 28px rgba(0,0,0,.3)}
+.hero .tile.on::after{content:"✓";position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--amb);color:var(--p0);font-weight:800;font-size:15px;line-height:26px;text-align:center}
+.hero .tile[data-u=vet],.hero .tile[data-u=vet]:hover{background:rgba(255,255,255,.05);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}.hero .tile[data-u=vet] .art{color:var(--m1)}.hero .tile[data-u=vet] em{color:var(--amb)}
+.hero .tile.on[data-u=vet]{box-shadow:inset 0 0 0 2px var(--amb)}
+.hero .pricebox{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12)}
+@media(min-width:900px) and (max-width:1150px){.hero .tile{padding:14px 12px}.tile b{font-size:16.5px}.tile .art,.tile .art svg{width:56px;height:56px}}
+@media(max-width:899px){.hero h1+.lead+.step{font-size:18px;margin:14px 0 10px}.hero .tiles{gap:10px}.hero .tile{min-height:128px;padding:12px}.tile .art,.tile .art svg{width:50px;height:50px}.tile .art{margin:-2px 0 4px -2px}.tile b{font-size:16.5px}.tile i{display:none}.hero .tile.on::after{top:10px;right:10px}
+ .hero .tile[data-u=vet]{min-height:60px;flex-direction:row;align-items:center;gap:10px}.hero .tile[data-u=vet] .art,.hero .tile[data-u=vet] .art svg{width:34px;height:34px;margin:0}.hero .tile[data-u=vet] em{margin:0 34px 0 auto;padding:0}}
+.hero .tile :is(b,em){align-self:flex-start}@media(max-width:899px){.hero .tile[data-u=vet] :is(b,em){align-self:center}}

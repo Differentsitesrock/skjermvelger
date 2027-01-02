@@ -1,0 +1,7 @@
+/* Kortet (hvorfor.js), også på kjøpeguidene. */
+.hv-led{font-size:17px;font-weight:700;line-height:1.4;margin:6px 0 0}.hv{list-style:none;margin:10px 0 0;padding:0;font-size:15px;line-height:1.45}.hv li{position:relative;padding-left:28px;margin:7px 0}
+.hv li:before{content:"";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--m0)}.hv li:after{content:"";position:absolute;left:6px;top:5px;width:5px;height:8px;border:solid var(--p1);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.hv a,.men a{color:var(--p1);font-weight:700}.men{font-size:15px;line-height:1.45;background:#fdf3e3;border-radius:10px;padding:9px 12px;margin:10px 0 0}
+.mer{margin-top:10px;font-size:14px}.mer>summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--p1);font-weight:700;text-decoration:underline;text-underline-offset:3px}.mer>summary::-webkit-details-marker{display:none}
+.prisrad{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:600px){.card .main{display:block}.card .main>.til-vare,.card .main>.noimg{float:left;width:84px;margin:0 14px 8px 0}.card .main .pic{width:84px;height:auto}.hv,.men,.mer,.hv-led{clear:both}.card .main h3{min-height:64px}}
